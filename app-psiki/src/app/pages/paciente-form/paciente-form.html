@@ -1,0 +1,63 @@
+<app-navbar />
+
+<main class="pagina-container">
+  <h1 class="pagina-titulo">{{ pacienteId ? 'Editar paciente' : 'Cadastrar novo paciente' }}</h1>
+
+  <section class="painel-claro">
+    <form [formGroup]="form" (ngSubmit)="salvar()" class="form-duas-colunas">
+      <div>
+        <div class="campo-grupo">
+          <label for="nomeCompleto">Nome completo</label>
+          <input id="nomeCompleto" type="text" formControlName="nomeCompleto" placeholder="Digite o nome" maxlength="255" />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="cpf">CPF</label>
+          <input id="cpf" type="text" formControlName="cpf" placeholder="Digite o cpf" maxlength="255" />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" formControlName="email" placeholder="Digite o e-mail" maxlength="255" />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="servico">Serviço</label>
+          <select id="servico" formControlName="servico">
+            <option value="" disabled>Selecione</option>
+            <option value="PARTICULAR">Particular</option>
+            <option value="CONVENIO">Convênio</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="telefone">Telefone</label>
+          <input id="telefone" type="text" formControlName="telefone" placeholder="Digite o telefone" maxlength="50" />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="dataNascimento">Data de nascimento</label>
+          <input id="dataNascimento" type="date" formControlName="dataNascimento" />
+        </div>
+      </div>
+
+      <div>
+        <div class="campo-grupo">
+          <label for="observacoes">Observações</label>
+          <textarea
+            id="observacoes"
+            formControlName="observacoes"
+            placeholder="Digite observações sobre esse paciente..."
+          ></textarea>
+        </div>
+
+        <div class="form-acoes-direita">
+          <a [routerLink]="pacienteId ? ['/pacientes', pacienteId] : ['/pacientes']" class="btn-perigo">Cancelar</a>
+          <button type="submit" class="btn-ciano" [disabled]="carregando()">
+            {{ pacienteId ? 'Salvar' : 'Cadastrar' }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>

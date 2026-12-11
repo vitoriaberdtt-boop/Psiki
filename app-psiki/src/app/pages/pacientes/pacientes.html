@@ -1,0 +1,38 @@
+<app-navbar />
+
+<main class="pagina-container">
+  <h1 class="pagina-titulo">Buscar pacientes</h1>
+
+  <app-barra-busca
+    placeholder="Busque pelo nome ou e-mail..."
+    (buscar)="buscar($event)"
+  />
+
+  <a routerLink="/pacientes/novo" class="btn-ciano">+ Novo paciente</a>
+
+  <section class="painel-claro">
+    <div class="tabela-cabecalho">
+      <span>Nome</span>
+      <span>Telefone</span>
+      <span>Serviço</span>
+      <span>Nascimento</span>
+      <span>Painel</span>
+    </div>
+
+    @for (paciente of pacientes(); track paciente.id) {
+      <div class="tabela-linha">
+        <span>{{ paciente.nomeCompleto }}</span>
+        <span>{{ paciente.telefone }}</span>
+        <span>{{ formatarServico(paciente.servico) }}</span>
+        <span>{{ formatarData(paciente.dataNascimento) }}</span>
+        <div>
+          <a [routerLink]="['/pacientes', paciente.id]" class="btn-ciano">Ver mais</a>
+        </div>
+      </div>
+    } @empty {
+      <p class="lista-vazia">
+        {{ carregando() ? 'Carregando pacientes...' : 'Nenhum paciente encontrado.' }}
+      </p>
+    }
+  </section>
+</main>

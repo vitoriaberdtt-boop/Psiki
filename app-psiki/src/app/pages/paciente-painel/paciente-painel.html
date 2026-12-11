@@ -1,0 +1,30 @@
+<app-navbar />
+
+<main class="pagina-container">
+  <section class="painel-claro">
+    @if (paciente(); as p) {
+      <div class="detalhe-grid">
+        <div class="detalhe-info">
+          <h2>{{ p.nomeCompleto }}</h2>
+          <p><strong>CPF:</strong> {{ p.cpf }}</p>
+          <p><strong>E-mail:</strong> {{ p.email }}</p>
+          <p><strong>Serviço:</strong> {{ formatarServico(p.servico) }}</p>
+          <p><strong>Telefone:</strong> {{ p.telefone }}</p>
+          <p><strong>Data de nascimento:</strong> {{ formatarData(p.dataNascimento) }}</p>
+        </div>
+
+        <div>
+          <p><strong>Observações:</strong></p>
+          <div class="observacoes-box">{{ p.observacoes || 'Nenhuma observação cadastrada.' }}</div>
+
+          <div class="form-acoes-direita">
+            <a [routerLink]="['/pacientes', p.id, 'editar']" class="btn-ciano">Editar</a>
+            <button type="button" class="btn-perigo" [disabled]="carregando()" (click)="excluir()">Excluir</button>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <p class="lista-vazia">Carregando dados do paciente...</p>
+    }
+  </section>
+</main>
