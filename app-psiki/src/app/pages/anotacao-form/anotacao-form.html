@@ -1,0 +1,34 @@
+<app-navbar />
+
+<main class="pagina-container">
+  <h1 class="pagina-titulo">{{ anotacaoId ? 'Editar anotação' : 'Escrever nova anotação' }}</h1>
+
+  <section class="painel-claro">
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <div class="campo-grupo">
+        <label for="titulo">Título</label>
+        <input
+          id="titulo"
+          type="text"
+          formControlName="titulo"
+          placeholder="Digite um título para essa anotação"
+          maxlength="255"
+        />
+      </div>
+
+      <div class="campo-grupo">
+        <label for="texto">Texto</label>
+        <textarea
+          id="texto"
+          formControlName="texto"
+          placeholder="O que você está pensando agora?"
+        ></textarea>
+      </div>
+
+      <div class="form-acoes-direita">
+        <a routerLink="/anotacoes" class="btn-perigo">Cancelar</a>
+        <button type="submit" class="btn-ciano" [disabled]="carregando()">OK</button>
+      </div>
+    </form>
+  </section>
+</main>

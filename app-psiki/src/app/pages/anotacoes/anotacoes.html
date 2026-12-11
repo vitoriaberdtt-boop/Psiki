@@ -1,0 +1,26 @@
+<app-navbar />
+
+<main class="pagina-container">
+  <h1 class="pagina-titulo">Buscar anotações</h1>
+
+  <app-barra-busca
+    placeholder="Busque pelo título..."
+    (buscar)="buscar($event)"
+  />
+
+  <a routerLink="/anotacoes/nova" class="btn-ciano">+ Nova anotação</a>
+
+  <section class="postits-grid">
+    @for (anotacao of anotacoes(); track anotacao.id) {
+      <app-postit-card
+        [anotacao]="anotacao"
+        (editar)="editar($event)"
+        (excluir)="excluir($event)"
+      />
+    } @empty {
+      <p class="lista-vazia">
+        {{ carregando() ? 'Carregando anotações...' : 'Nenhuma anotação encontrada.' }}
+      </p>
+    }
+  </section>
+</main>
