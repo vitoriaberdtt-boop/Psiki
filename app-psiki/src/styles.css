@@ -162,9 +162,10 @@ a {
 }
 
 .auth-logo {
+  font-family: 'Alkatra', cursive;
   color: var(--cor-ciano);
   font-size: 3.5rem;
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 28px;
   letter-spacing: -1px;
 }
@@ -185,6 +186,7 @@ a {
 }
 
 .navbar-logo {
+  font-family: 'Alkatra', cursive;
   color: var(--cor-ciano);
   font-size: 1.8rem;
   font-weight: 800;
