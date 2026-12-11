@@ -1,0 +1,50 @@
+<div class="auth-wrapper">
+  <div class="auth-esquerda">
+    <div class="auth-card">
+      <h2>Cadastro</h2>
+
+      <form [formGroup]="form" (ngSubmit)="cadastrar()">
+        <div class="auth-campo">
+          <label for="nomeCompleto">Nome completo</label>
+          <input id="nomeCompleto" type="text" formControlName="nomeCompleto" maxlength="255" />
+        </div>
+
+        <div class="auth-campo">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" formControlName="email" maxlength="255" />
+        </div>
+
+        <div class="auth-campo">
+          <label for="apelido">Apelido (opcional)</label>
+          <input id="apelido" type="text" formControlName="apelido" maxlength="50" />
+        </div>
+
+        <div class="auth-campo">
+          <label for="dataNascimento">Data de nascimento</label>
+          <input id="dataNascimento" type="date" formControlName="dataNascimento" />
+        </div>
+
+        <div class="auth-campo">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" formControlName="senha" maxlength="128" />
+        </div>
+
+        <div class="auth-acao">
+          <button type="submit" class="btn-escuro" [disabled]="carregando">criar conta</button>
+        </div>
+      </form>
+
+      <p class="auth-rodape">
+        Já tem uma conta? <a routerLink="/login">Voltar para login</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="auth-direita">
+    <h1 class="auth-logo">Psiki</h1>
+    <p class="auth-texto">
+      Bem vindo(a) ao Psiki, a melhor plataforma para psicólogos!<br />
+      Agende consultas, faça anotações sobre pacientes, organize sua rotina e muito mais
+    </p>
+  </div>
+</div>

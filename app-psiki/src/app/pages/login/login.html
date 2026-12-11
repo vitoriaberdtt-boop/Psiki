@@ -1,0 +1,35 @@
+<div class="auth-wrapper">
+  <div class="auth-esquerda">
+    <div class="auth-card">
+      <h2>Login</h2>
+
+      <form [formGroup]="form" (ngSubmit)="entrar()">
+        <div class="auth-campo">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" formControlName="email" />
+        </div>
+
+        <div class="auth-campo">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" formControlName="senha" />
+        </div>
+
+        <div class="auth-acao">
+          <button type="submit" class="btn-escuro" [disabled]="carregando">entrar</button>
+        </div>
+      </form>
+
+      <p class="auth-rodape">
+        Não tem uma conta? <a routerLink="/cadastro">Ir para cadastro</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="auth-direita">
+    <h1 class="auth-logo">Psiki</h1>
+    <p class="auth-texto">
+      Bem vindo(a) ao Psiki, a melhor plataforma para psicólogos!<br />
+      Agende consultas, faça anotações sobre pacientes, organize sua rotina e muito mais
+    </p>
+  </div>
+</div>
