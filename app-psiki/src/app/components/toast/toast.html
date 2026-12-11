@@ -1,0 +1,7 @@
+<div class="toast-container">
+  @for (msg of notificacaoService.mensagens(); track msg.id) {
+    <div class="toast" [class.toast-sucesso]="msg.tipo === 'sucesso'" [class.toast-erro]="msg.tipo === 'erro'">
+      {{ msg.texto }}
+    </div>
+  }
+</div>

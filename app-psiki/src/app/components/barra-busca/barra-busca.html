@@ -1,0 +1,9 @@
+<form class="barra-busca" (ngSubmit)="pesquisar()">
+  <input
+    type="text"
+    name="termo"
+    [(ngModel)]="termo"
+    [placeholder]="placeholder"
+  />
+  <button type="submit" class="btn-ciano">Buscar</button>
+</form>
