@@ -1,3 +1,27 @@
 spring:
   application:
-    name: api-psiki
+    name: psiki
+  datasource:
+    url: jdbc:postgresql://localhost:5001/psiki
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  messages:
+    basename: messages
+    encoding: UTF-8
+
+server:
+  error:
+    include-message: always
+
+api:
+  security:
+    token:
+      secret: ${JWT_SECRET:psiki-secret-key-2026}
