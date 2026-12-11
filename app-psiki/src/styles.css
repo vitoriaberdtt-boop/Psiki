@@ -1,4 +1,5 @@
 :root {
+  --cor-mais-escuro: #03262c;
   --cor-fundo-escuro: #04333a;
   --cor-fundo-claro: #cdebf2;
   --cor-card-claro: #e3f5f8;
@@ -181,8 +182,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 64px;
-  background-color: var(--cor-fundo-escuro);
+  padding: 25px 430px;
+  background-color: var(--cor-mais-escuro);
 }
 
 .navbar-logo {
@@ -212,7 +213,7 @@ a {
 .navbar-usuario {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   color: var(--cor-ciano);
   font-weight: 700;
 }
