@@ -1,0 +1,44 @@
+<app-navbar />
+
+<main class="pagina-container">
+  <h1 class="pagina-titulo">Agenda de consultas</h1>
+
+  <div class="agenda-topo-botoes">
+    <a routerLink="/consultas/nova" class="btn-ciano">+ Nova consulta</a>
+    <button
+      type="button"
+      class="btn-ciano"
+      [disabled]="!consultaSelecionadaId()"
+      (click)="editarSelecionada()"
+    >
+      Editar
+    </button>
+    <button
+      type="button"
+      class="btn-perigo"
+      [disabled]="!consultaSelecionadaId() || carregando()"
+      (click)="excluirSelecionada()"
+    >
+      Excluir
+    </button>
+  </div>
+
+  <section class="agenda-grid">
+    @for (dia of dias; track dia.chave) {
+      <div class="agenda-coluna">
+        <div class="agenda-dia-titulo">{{ dia.rotulo }}</div>
+
+        @for (consulta of consultasPorDia(dia.chave); track consulta.id) {
+          <div
+            class="consulta-slot"
+            [class.selecionada]="consultaSelecionadaId() === consulta.id"
+            (click)="selecionar(consulta.id)"
+          >
+            <strong>{{ consulta.pacienteNome }}</strong>
+            <span>{{ formatarHorario(consulta.horario) }}</span>
+          </div>
+        }
+      </div>
+    }
+  </section>
+</main>

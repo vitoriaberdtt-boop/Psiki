@@ -1,0 +1,41 @@
+<app-navbar />
+
+<main class="pagina-container">
+  <h1 class="pagina-titulo">{{ consultaId ? 'Editar consulta' : 'Agendar nova consulta' }}</h1>
+
+  <section class="painel-claro">
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <div class="campo-grupo">
+        <label for="pacienteId">Paciente</label>
+        <select id="pacienteId" formControlName="pacienteId">
+          <option value="" disabled>Selecione um paciente</option>
+          @for (paciente of pacientes(); track paciente.id) {
+            <option [value]="paciente.id">{{ paciente.nomeCompleto }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="diaSemana">Dia da semana</label>
+        <select id="diaSemana" formControlName="diaSemana">
+          <option value="" disabled>Selecione o dia</option>
+          @for (dia of dias; track dia.chave) {
+            <option [value]="dia.chave">{{ dia.rotulo }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="horario">Horário</label>
+        <input id="horario" type="time" formControlName="horario" />
+      </div>
+
+      <div class="form-acoes-direita">
+        <a routerLink="/consultas" class="btn-perigo">Cancelar</a>
+        <button type="submit" class="btn-ciano" [disabled]="carregando()">
+          {{ consultaId ? 'Salvar' : 'Agendar' }}
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
