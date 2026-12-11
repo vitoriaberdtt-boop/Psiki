@@ -24,4 +24,4 @@ server:
 api:
   security:
     token:
-      secret: ${JWT_SECRET:psiki-secret-key-2026}
+      secret: ${JWT_SECRET:psiki-secret-key-2026-chave-jwt-segura}
