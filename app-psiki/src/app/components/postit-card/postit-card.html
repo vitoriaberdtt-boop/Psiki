@@ -1,0 +1,11 @@
+<article class="postit-card">
+  <div>
+    <h3>{{ anotacao.titulo }}</h3>
+    <p>{{ anotacao.texto }}</p>
+  </div>
+
+  <div class="postit-acoes">
+    <button type="button" class="btn-ciano" (click)="editar.emit(anotacao.id)">Editar</button>
+    <button type="button" class="btn-perigo" (click)="excluir.emit(anotacao.id)">Excluir</button>
+  </div>
+</article>
