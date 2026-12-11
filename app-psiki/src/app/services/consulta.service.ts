@@ -1,13 +1,12 @@
 import { HttpClient } from '@angular/common/http';
-import { Service } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ConsultaRequest, ConsultaResponse } from '../models/consulta.model';
 
 @Service()
 export class ConsultaService {
+  private readonly http = inject(HttpClient);
   private readonly apiUrl = 'http://localhost:8080/consultas';
-
-  constructor(private http: HttpClient) {}
 
   listar(): Observable<ConsultaResponse[]> {
     return this.http.get<ConsultaResponse[]>(this.apiUrl);

@@ -1,13 +1,12 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Service } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AnotacaoRequest, AnotacaoResponse } from '../models/anotacao.model';
 
 @Service()
 export class AnotacaoService {
+  private readonly http = inject(HttpClient);
   private readonly apiUrl = 'http://localhost:8080/anotacoes';
-
-  constructor(private http: HttpClient) {}
 
   listar(filtro = ''): Observable<AnotacaoResponse[]> {
     let params = new HttpParams();
