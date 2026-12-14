@@ -1,14 +1,16 @@
 <header class="navbar">
-  <a routerLink="/pacientes" class="navbar-logo">Psiki</a>
+    <div class="navbar-conteudo">
+        <a routerLink="/pacientes" class="navbar-logo">Psiki</a>
 
-  <nav class="navbar-links">
-    <a routerLink="/pacientes" routerLinkActive="ativo">pacientes</a>
-    <a routerLink="/consultas" routerLinkActive="ativo">consultas</a>
-    <a routerLink="/anotacoes" routerLinkActive="ativo">anotações</a>
-  </nav>
+        <nav class="navbar-links">
+            <a routerLink="/pacientes" routerLinkActive="ativo">pacientes</a>
+            <a routerLink="/consultas" routerLinkActive="ativo">consultas</a>
+            <a routerLink="/anotacoes" routerLinkActive="ativo">anotações</a>
+        </nav>
 
-  <div class="navbar-usuario">
-    <span>{{ authService.getNomeExibicao() }}</span>
-    <button type="button" class="btn-sair" (click)="authService.logout()">Sair</button>
-  </div>
+        <div class="navbar-usuario">
+            <span>{{ authService.getNomeExibicao() }}</span>
+            <button type="button" class="btn-sair" (click)="authService.logout()">Sair</button>
+        </div>
+    </div>
 </header>

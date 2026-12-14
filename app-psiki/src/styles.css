@@ -179,23 +179,33 @@ a {
 }
 
 .navbar {
+  width: 100%; 
+  background-color: var(--cor-mais-escuro);
+}
+
+.navbar-conteudo {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 25px 430px;
-  background-color: var(--cor-mais-escuro);
+  flex-wrap: wrap;
+  gap: 16px 24px;
 }
 
 .navbar-logo {
   font-family: 'Alkatra', cursive;
+  font-weight: 700;
   color: var(--cor-ciano);
   font-size: 1.8rem;
-  font-weight: 800;
 }
 
 .navbar-links {
   display: flex;
-  gap: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 48px);
 }
 
 .navbar-links a {
@@ -213,7 +223,7 @@ a {
 .navbar-usuario {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
   color: var(--cor-ciano);
   font-weight: 700;
 }
@@ -224,6 +234,25 @@ a {
   padding: 8px 18px;
   border-radius: 8px;
   font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .navbar-conteudo {
+    padding: 16px 20px;
+  }
+
+  .navbar-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(18, 154, 181, 0.2);
+  }
+
+  .pagina-container {
+    padding: 16px 20px 40px;
+  }
 }
 
 .pagina-container {
