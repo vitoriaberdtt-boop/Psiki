@@ -9,10 +9,7 @@ export class AnotacaoService {
   private readonly apiUrl = 'http://localhost:8080/anotacoes';
 
   listar(filtro = ''): Observable<AnotacaoResponse[]> {
-    let params = new HttpParams();
-    if (filtro.trim()) {
-      params = params.set('filtro', filtro.trim());
-    }
+    const params: Record<string, string> = filtro.trim() ? { filtro: filtro.trim() } : {};
     return this.http.get<AnotacaoResponse[]>(this.apiUrl, { params });
   }
 

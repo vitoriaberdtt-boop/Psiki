@@ -9,10 +9,7 @@ export class PacienteService {
   private readonly apiUrl = 'http://localhost:8080/pacientes';
 
   listar(filtro = ''): Observable<PacienteResponse[]> {
-    let params = new HttpParams();
-    if (filtro.trim()) {
-      params = params.set('filtro', filtro.trim());
-    }
+    const params: Record<string, string> = filtro.trim() ? { filtro: filtro.trim() } : {};
     return this.http.get<PacienteResponse[]>(this.apiUrl, { params });
   }
 
