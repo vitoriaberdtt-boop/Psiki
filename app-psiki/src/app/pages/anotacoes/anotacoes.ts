@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { BarraBusca } from '../../components/barra-busca/barra-busca';
 import { Navbar } from '../../components/navbar/navbar';
@@ -13,15 +13,13 @@ import { NotificacaoService } from '../../services/notificacao.service';
   templateUrl: './anotacoes.html'
 })
 export class Anotacoes implements OnInit {
+  private anotacaoService = inject(AnotacaoService);
+  private notificacaoService = inject(NotificacaoService);
+  private router = inject(Router);
+
   anotacoes = signal<AnotacaoResponse[]>([]);
   carregando = signal(false);
   private ultimoFiltro = '';
-
-  constructor(
-    private anotacaoService: AnotacaoService,
-    private notificacaoService: NotificacaoService,
-    private router: Router
-  ) {}
 
   ngOnInit(): void {
     this.buscar('');

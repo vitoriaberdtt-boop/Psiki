@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Navbar } from '../../components/navbar/navbar';
 import { PacienteResponse } from '../../models/paciente.model';
@@ -11,15 +11,13 @@ import { PacienteService } from '../../services/paciente.service';
   templateUrl: './paciente-painel.html'
 })
 export class PacientePainel implements OnInit {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private pacienteService = inject(PacienteService);
+  private notificacaoService = inject(NotificacaoService);
+
   paciente = signal<PacienteResponse | null>(null);
   carregando = signal(false);
-
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private pacienteService: PacienteService,
-    private notificacaoService: NotificacaoService
-  ) {}
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));

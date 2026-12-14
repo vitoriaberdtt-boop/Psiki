@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { NotificacaoService } from '../../services/notificacao.service';
@@ -10,20 +10,16 @@ import { NotificacaoService } from '../../services/notificacao.service';
   templateUrl: './login.html'
 })
 export class Login {
-  form: FormGroup;
-  carregando = false;
+  private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private notificacaoService = inject(NotificacaoService);
+  private router = inject(Router);
 
-  constructor(
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private notificacaoService: NotificacaoService,
-    private router: Router
-  ) {
-    this.form = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      senha: ['', [Validators.required]]
-    });
-  }
+  carregando = false;
+  form = this.fb.group({
+    email: ['', [Validators.required, Validators.email]],
+    senha: ['', [Validators.required]]
+  });
 
   entrar(): void {
     if (this.form.invalid) {
@@ -32,7 +28,7 @@ export class Login {
     }
 
     this.carregando = true;
-    this.authService.login(this.form.value).subscribe({
+    this.authService.login(this.form.getRawValue() as any).subscribe({
       next: () => {
         this.carregando = false;
         this.notificacaoService.sucesso('Login realizado com sucesso!');

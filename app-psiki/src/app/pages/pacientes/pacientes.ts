@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BarraBusca } from '../../components/barra-busca/barra-busca';
 import { Navbar } from '../../components/navbar/navbar';
@@ -12,13 +12,11 @@ import { PacienteService } from '../../services/paciente.service';
   templateUrl: './pacientes.html'
 })
 export class Pacientes implements OnInit {
+  private pacienteService = inject(PacienteService);
+  private notificacaoService = inject(NotificacaoService);
+
   pacientes = signal<PacienteResponse[]>([]);
   carregando = signal(false);
-
-  constructor(
-    private pacienteService: PacienteService,
-    private notificacaoService: NotificacaoService
-  ) {}
 
   ngOnInit(): void {
     this.buscar('');

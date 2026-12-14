@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { NotificacaoService } from '../../services/notificacao.service';
@@ -10,23 +10,19 @@ import { NotificacaoService } from '../../services/notificacao.service';
   templateUrl: './cadastro.html'
 })
 export class Cadastro {
-  form: FormGroup;
-  carregando = false;
+private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private notificacaoService = inject(NotificacaoService);
+  private router = inject(Router);
 
-  constructor(
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private notificacaoService: NotificacaoService,
-    private router: Router
-  ) {
-    this.form = this.fb.group({
-      nomeCompleto: ['', [Validators.required, Validators.maxLength(255)]],
-      email: ['', [Validators.required, Validators.email, Validators.maxLength(255)]],
-      apelido: ['', [Validators.maxLength(50)]],
-      dataNascimento: ['', [Validators.required]],
-      senha: ['', [Validators.required, Validators.maxLength(128)]]
-    });
-  }
+  carregando = false;
+  form = this.fb.group({
+    nomeCompleto: ['', [Validators.required, Validators.maxLength(255)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(255)]],
+    apelido: ['', [Validators.maxLength(50)]],
+    dataNascimento: ['', [Validators.required]],
+    senha: ['', [Validators.required, Validators.maxLength(128)]]
+  });
 
   cadastrar(): void {
     if (this.form.invalid) {
@@ -35,7 +31,7 @@ export class Cadastro {
     }
 
     this.carregando = true;
-    this.authService.cadastrar(this.form.value).subscribe({
+    this.authService.cadastrar(this.form.getRawValue() as any).subscribe({
       next: () => {
         this.carregando = false;
         this.notificacaoService.sucesso('Conta criada com sucesso!');

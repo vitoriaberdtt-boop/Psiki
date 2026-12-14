@@ -1,5 +1,5 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, OnInit, signal, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Navbar } from '../../components/navbar/navbar';
 import { NotificacaoService } from '../../services/notificacao.service';
@@ -11,27 +11,23 @@ import { PacienteService } from '../../services/paciente.service';
   templateUrl: './paciente-form.html'
 })
 export class PacienteForm implements OnInit {
-  form: FormGroup;
+  private fb = inject(FormBuilder);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private pacienteService = inject(PacienteService);
+  private notificacaoService = inject(NotificacaoService);
+
   pacienteId: number | null = null;
   carregando = signal(false);
-
-  constructor(
-    private fb: FormBuilder,
-    private route: ActivatedRoute,
-    private router: Router,
-    private pacienteService: PacienteService,
-    private notificacaoService: NotificacaoService
-  ) {
-    this.form = this.fb.group({
-      nomeCompleto: ['', [Validators.required, Validators.maxLength(255)]],
-      cpf: ['', [Validators.required, Validators.maxLength(255)]],
-      email: ['', [Validators.required, Validators.email, Validators.maxLength(255)]],
-      servico: ['', [Validators.required]],
-      telefone: ['', [Validators.required, Validators.maxLength(50)]],
-      dataNascimento: ['', [Validators.required]],
-      observacoes: ['']
-    });
-  }
+  form = this.fb.group({
+    nomeCompleto: ['', [Validators.required, Validators.maxLength(255)]],
+    cpf: ['', [Validators.required, Validators.maxLength(255)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(255)]],
+    servico: ['', [Validators.required]],
+    telefone: ['', [Validators.required, Validators.maxLength(50)]],
+    dataNascimento: ['', [Validators.required]],
+    observacoes: ['']
+  });
 
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
@@ -64,8 +60,8 @@ export class PacienteForm implements OnInit {
 
     this.carregando.set(true);
     const requisicao = this.pacienteId
-      ? this.pacienteService.editar(this.pacienteId, this.form.value)
-      : this.pacienteService.cadastrar(this.form.value);
+      ? this.pacienteService.editar(this.pacienteId, this.form.getRawValue() as any)
+      : this.pacienteService.cadastrar(this.form.getRawValue() as any);
 
     requisicao.subscribe({
       next: (res) => {

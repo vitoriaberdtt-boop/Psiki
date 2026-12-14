@@ -1,5 +1,5 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, OnInit, signal, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Navbar } from '../../components/navbar/navbar';
 import { AnotacaoService } from '../../services/anotacao.service';
@@ -11,22 +11,18 @@ import { NotificacaoService } from '../../services/notificacao.service';
   templateUrl: './anotacao-form.html'
 })
 export class AnotacaoForm implements OnInit {
-  form: FormGroup;
+  private fb = inject(FormBuilder);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private anotacaoService = inject(AnotacaoService);
+  private notificacaoService = inject(NotificacaoService);
+
   anotacaoId: number | null = null;
   carregando = signal(false);
-
-  constructor(
-    private fb: FormBuilder,
-    private route: ActivatedRoute,
-    private router: Router,
-    private anotacaoService: AnotacaoService,
-    private notificacaoService: NotificacaoService
-  ) {
-    this.form = this.fb.group({
-      titulo: ['', [Validators.required, Validators.maxLength(255)]],
-      texto: ['', [Validators.required]]
-    });
-  }
+  form = this.fb.group({
+    titulo: ['', [Validators.required, Validators.maxLength(255)]],
+    texto: ['', [Validators.required]]
+  });
 
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
@@ -59,8 +55,8 @@ export class AnotacaoForm implements OnInit {
 
     this.carregando.set(true);
     const requisicao = this.anotacaoId
-      ? this.anotacaoService.editar(this.anotacaoId, this.form.value)
-      : this.anotacaoService.cadastrar(this.form.value);
+      ? this.anotacaoService.editar(this.anotacaoId, this.form.getRawValue() as any)
+      : this.anotacaoService.cadastrar(this.form.getRawValue() as any);
 
     requisicao.subscribe({
       next: () => {

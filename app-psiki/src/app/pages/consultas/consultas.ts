@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Navbar } from '../../components/navbar/navbar';
 import { ConsultaResponse, DiaSemana } from '../../models/consulta.model';
@@ -11,6 +11,10 @@ import { NotificacaoService } from '../../services/notificacao.service';
   templateUrl: './consultas.html'
 })
 export class Consultas implements OnInit {
+private consultaService = inject(ConsultaService);
+  private notificacaoService = inject(NotificacaoService);
+  private router = inject(Router);
+
   consultas = signal<ConsultaResponse[]>([]);
   consultaSelecionadaId = signal<number | null>(null);
   carregando = signal(false);
@@ -23,12 +27,6 @@ export class Consultas implements OnInit {
     { chave: 'SEXTA', rotulo: 'SEXTA' },
     { chave: 'SABADO', rotulo: 'SÁBADO' }
   ];
-
-  constructor(
-    private consultaService: ConsultaService,
-    private notificacaoService: NotificacaoService,
-    private router: Router
-  ) {}
 
   ngOnInit(): void {
     this.carregarConsultas();

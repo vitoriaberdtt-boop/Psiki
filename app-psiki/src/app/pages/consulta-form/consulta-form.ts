@@ -1,5 +1,5 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, OnInit, signal, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Navbar } from '../../components/navbar/navbar';
 import { DiaSemana } from '../../models/consulta.model';
@@ -14,7 +14,13 @@ import { PacienteService } from '../../services/paciente.service';
   templateUrl: './consulta-form.html'
 })
 export class ConsultaForm implements OnInit {
-  form: FormGroup;
+  private fb = inject(FormBuilder);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private consultaService = inject(ConsultaService);
+  private pacienteService = inject(PacienteService);
+  private notificacaoService = inject(NotificacaoService);
+
   consultaId: number | null = null;
   pacientes = signal<PacienteResponse[]>([]);
   carregando = signal(false);
@@ -28,20 +34,11 @@ export class ConsultaForm implements OnInit {
     { chave: 'SABADO', rotulo: 'Sábado' }
   ];
 
-  constructor(
-    private fb: FormBuilder,
-    private route: ActivatedRoute,
-    private router: Router,
-    private consultaService: ConsultaService,
-    private pacienteService: PacienteService,
-    private notificacaoService: NotificacaoService
-  ) {
-    this.form = this.fb.group({
-      pacienteId: ['', [Validators.required]],
-      diaSemana: ['', [Validators.required]],
-      horario: ['', [Validators.required]]
-    });
-  }
+  form = this.fb.group({
+    pacienteId: ['', [Validators.required]],
+    diaSemana: ['', [Validators.required]],
+    horario: ['', [Validators.required]]
+  });
 
   ngOnInit(): void {
     this.carregarPacientes();
@@ -67,7 +64,7 @@ export class ConsultaForm implements OnInit {
     this.consultaService.buscarPorId(id).subscribe({
       next: (consulta) => {
         this.form.patchValue({
-          pacienteId: consulta.pacienteId,
+          pacienteId: String(consulta.pacienteId),
           diaSemana: consulta.diaSemana,
           horario: consulta.horario.slice(0, 5)
         });
@@ -90,8 +87,8 @@ export class ConsultaForm implements OnInit {
     this.carregando.set(true);
     const payload = {
       pacienteId: Number(this.form.value.pacienteId),
-      diaSemana: this.form.value.diaSemana,
-      horario: this.form.value.horario
+      diaSemana: this.form.value.diaSemana as DiaSemana,
+      horario: this.form.value.horario!
     };
 
     const requisicao = this.consultaId
