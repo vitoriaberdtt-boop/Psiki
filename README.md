@@ -36,10 +36,38 @@ O Psiki une duas coisas principais da rotina de um psicólogo: a agenda semana d
 - **CSS3 global** (`styles.css`) com variáveis de tema (`:root`), fontes (`Poppins` e `Alkatra`) e layout responsivo
  
 ---
+## 3. Funcionalidades 
  
-## 3. Como o Projeto Funciona 
+**Cadastro e login de psicólogo**
  
-### 3.1. Arquitetura em Camadas do Back-end (`api-psiki`)
+- Validação de campos obrigatórios, limite de caracteres e unicidade de e-mail.
+- Exibição do apelido (ou do nome completo) na barra de navegação após o login.
+ 
+**Gestão de pacientes**
+ 
+- Campo de pesquisa único que busca ao mesmo tempo por nome ou e-mail (`LIKE` sem diferenciar maiúsculas de minúsculas).
+- Cadastro com serviço (`PARTICULAR` ou `CONVÊNIO`), CPF, telefone, data de nascimento e campo livre para observações clínicas.
+- Painel individual para visualizar, editar e excluir o paciente de forma permanente.
+ 
+**Agenda semanal de consultas**
+ 
+- Visualização em 6 colunas (segunda a sábado), com o nome do paciente e o horário, em ordem.
+- Ao selecionar um horário na grade, os botões globais **Editar** e **Excluir** são habilitados no topo da agenda, junto ao botão **+ Nova consulta**.
+ 
+**Mural de anotações (post-its)**
+ 
+- Anotações exibidas em cards de post-it, com título, texto e botões diretos de **Editar** e **Excluir**.
+- Filtro instantâneo por título.
+ 
+**Feedback visual (toasts)**
+ 
+- Notificações flutuantes informam o sucesso ou o erro retornado pela API em todas as operações (cadastro, login, criação, edição e exclusão).
+
+---
+
+## 4. Como a Plataforma Funciona 
+ 
+### 4.1. Arquitetura em Camadas do Back-end (`api-psiki`)
  
 O back-end separa claramente as responsabilidades de cada camada:
  
@@ -64,7 +92,7 @@ br.com.api_psiki/
 5. O Repository executa a operação no PostgreSQL, sempre filtrando pelo `psicologo_id` do usuário logado, o que impede o acesso ou a alteração de registros de terceiros.
 6. O Service converte a entidade em um Response record e devolve ao Controller.
  
-### 3.2. Autenticação com JWT e Segurança
+### 4.2. Autenticação com JWT e Segurança
  
 **Cadastro (`POST /auth/cadastro`):**
  
@@ -87,7 +115,7 @@ br.com.api_psiki/
 - Em cada requisição HTTP, o `authInterceptor` clona a requisição e adiciona o cabeçalho `Authorization: Bearer <token>`.
 - Se a API retornar `401 Unauthorized` (token expirado ou inválido), o interceptor executa `logout()` e redireciona para `/login`.
  
-### 3.3. Endpoints da API REST
+### 4.3. Endpoints da API REST
  
 #### Autenticação (`/auth`) — Público
  
@@ -126,7 +154,7 @@ br.com.api_psiki/
 | PUT    | `/anotacoes/{id}`    | Edita o título ou o texto de uma anotação        |
 | DELETE | `/anotacoes/{id}`    | Exclui uma anotação                              |
  
-### 3.4. Rotas e Arquitetura do Front-end (`app/src/app`)
+### 4.4. Rotas e Arquitetura do Front-end (`app/src/app`)
  
 As rotas ficam em `app.routes.ts`. As rotas protegidas usam o `authGuard`, que redireciona usuários não autenticados para `/login`.
  
@@ -145,34 +173,6 @@ As rotas ficam em `app.routes.ts`. As rotas protegidas usam o `authGuard`, que r
 | `/anotacoes/nova`         | AnotacaoForm    | Protegido | Criação de nova anotação                           |
 | `/anotacoes/:id/editar`   | AnotacaoForm    | Protegido | Edição de anotação existente                       |
  
----
- 
-## 4. Funcionalidades da Plataforma
- 
-**Cadastro e login de psicólogo**
- 
-- Validação de campos obrigatórios, limite de caracteres e unicidade de e-mail.
-- Exibição do apelido (ou do nome completo) na barra de navegação após o login.
- 
-**Gestão de pacientes**
- 
-- Campo de pesquisa único que busca ao mesmo tempo por nome ou e-mail (`LIKE` sem diferenciar maiúsculas de minúsculas).
-- Cadastro com serviço (`PARTICULAR` ou `CONVÊNIO`), CPF, telefone, data de nascimento e campo livre para observações clínicas.
-- Painel individual para visualizar, editar e excluir o paciente de forma permanente.
- 
-**Agenda semanal de consultas**
- 
-- Visualização em 6 colunas (segunda a sábado), com o nome do paciente e o horário, em ordem.
-- Ao selecionar um horário na grade, os botões globais **Editar** e **Excluir** são habilitados no topo da agenda, junto ao botão **+ Nova consulta**.
- 
-**Mural de anotações (post-its)**
- 
-- Anotações exibidas em cards de post-it, com título, texto e botões diretos de **Editar** e **Excluir**.
-- Filtro instantâneo por título.
- 
-**Feedback visual (toasts)**
- 
-- Notificações flutuantes informam o sucesso ou o erro retornado pela API em todas as operações (cadastro, login, criação, edição e exclusão).
  
 ---
 
