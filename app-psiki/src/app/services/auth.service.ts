@@ -8,7 +8,7 @@ import { CadastroRequest, LoginRequest, LoginResponse } from '../models/auth.mod
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  private readonly apiUrl = 'http://localhost:8080/auth';
+  private readonly apiUrl = '${API_URL}/auth';
   private readonly tokenKey = 'psiki_token';
   private readonly usuarioKey = 'psiki_usuario';
 

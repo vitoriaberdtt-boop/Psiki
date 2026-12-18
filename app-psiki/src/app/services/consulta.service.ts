@@ -6,7 +6,7 @@ import { ConsultaRequest, ConsultaResponse } from '../models/consulta.model';
 @Service()
 export class ConsultaService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/consultas';
+  private readonly apiUrl = '${API_URL}/consultas';
 
   listar(): Observable<ConsultaResponse[]> {
     return this.http.get<ConsultaResponse[]>(this.apiUrl);

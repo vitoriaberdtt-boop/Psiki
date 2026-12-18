@@ -2,11 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AnotacaoRequest, AnotacaoResponse } from '../models/anotacao.model';
+import { API_URL } from '../config/api';
 
 @Service()
 export class AnotacaoService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/anotacoes';
+  private readonly apiUrl = '${API_URL}/anotacoes';
 
   listar(filtro = ''): Observable<AnotacaoResponse[]> {
     const params: Record<string, string> = filtro.trim() ? { filtro: filtro.trim() } : {};

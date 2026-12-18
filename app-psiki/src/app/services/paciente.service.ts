@@ -6,7 +6,7 @@ import { PacienteRequest, PacienteResponse } from '../models/paciente.model';
 @Service()
 export class PacienteService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/pacientes';
+  private readonly apiUrl = '${API_URL}/pacientes';
 
   listar(filtro = ''): Observable<PacienteResponse[]> {
     const params: Record<string, string> = filtro.trim() ? { filtro: filtro.trim() } : {};
