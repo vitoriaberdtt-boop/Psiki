@@ -44,6 +44,7 @@ public class ConsultaService {
     Consulta consulta = new Consulta();
     consulta.setDiaSemana(request.diaSemana());
     consulta.setHorario(request.horario());
+    consulta.setModalidade(request.modalidade());
     consulta.setPaciente(paciente);
     consulta.setPsicologo(psicologo);
 
@@ -59,6 +60,7 @@ public class ConsultaService {
 
     consulta.setDiaSemana(request.diaSemana());
     consulta.setHorario(request.horario());
+    consulta.setModalidade(request.modalidade());
     consulta.setPaciente(paciente);
 
     consultaRepository.save(consulta);
@@ -83,7 +85,8 @@ public class ConsultaService {
       consulta.getDiaSemana(),
       consulta.getHorario(),
       consulta.getPaciente().getId(),
-      consulta.getPaciente().getNomeCompleto()
+      consulta.getPaciente().getNomeCompleto(),
+      consulta.getModalidade()
     );
   }
 }

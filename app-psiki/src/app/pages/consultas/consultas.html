@@ -36,6 +36,7 @@
           >
             <strong>{{ consulta.pacienteNome }}</strong>
             <span>{{ formatarHorario(consulta.horario) }}</span>
+            <small class="consulta-modalidade">{{ consulta.modalidade === 'ONLINE' ? 'Online' : 'Presencial' }}</small>
           </div>
         }
       </div>

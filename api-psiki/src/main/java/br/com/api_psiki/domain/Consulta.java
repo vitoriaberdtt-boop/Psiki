@@ -22,6 +22,9 @@ public class Consulta {
 
   private LocalTime horario;
 
+  @Enumerated(EnumType.STRING)
+  private ModalidadeConsulta modalidade;
+
   @ManyToOne
   @JoinColumn(name = "paciente_id")
   private Paciente paciente;

@@ -18,7 +18,7 @@
           <div class="observacoes-box">{{ p.observacoes || 'Nenhuma observação cadastrada.' }}</div>
 
           <div class="form-acoes-direita">
-            <a [routerLink]="['/pacientes', p.id, 'editar']" class="btn-ciano">Editar</a>
+            <a [routerLink]="['/pacientes', p.id, 'editar']" [replaceUrl]="true" class="btn-ciano">Editar</a>
             <button type="button" class="btn-perigo" [disabled]="carregando()" (click)="excluir()">Excluir</button>
           </div>
         </div>

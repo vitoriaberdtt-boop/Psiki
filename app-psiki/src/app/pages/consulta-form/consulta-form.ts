@@ -2,7 +2,7 @@ import { Component, OnInit, signal, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Navbar } from '../../components/navbar/navbar';
-import { DiaSemana } from '../../models/consulta.model';
+import { DiaSemana, ModalidadeConsulta } from '../../models/consulta.model';
 import { PacienteResponse } from '../../models/paciente.model';
 import { ConsultaService } from '../../services/consulta.service';
 import { NotificacaoService } from '../../services/notificacao.service';
@@ -37,7 +37,8 @@ export class ConsultaForm implements OnInit {
   form = this.fb.group({
     pacienteId: ['', [Validators.required]],
     diaSemana: ['', [Validators.required]],
-    horario: ['', [Validators.required]]
+    horario: ['', [Validators.required]],
+    modalidade: ['PRESENCIAL', [Validators.required]]
   });
 
   ngOnInit(): void {
@@ -66,7 +67,8 @@ export class ConsultaForm implements OnInit {
         this.form.patchValue({
           pacienteId: String(consulta.pacienteId),
           diaSemana: consulta.diaSemana,
-          horario: consulta.horario.slice(0, 5)
+          horario: consulta.horario.slice(0, 5),
+          modalidade: consulta.modalidade
         });
         this.carregando.set(false);
       },
@@ -80,7 +82,7 @@ export class ConsultaForm implements OnInit {
 
   salvar(): void {
     if (this.form.invalid) {
-      this.notificacaoService.erro('Preencha paciente, dia da semana e horário.');
+      this.notificacaoService.erro('Preencha paciente, dia da semana, horário e modalidade.');
       return;
     }
 
@@ -88,7 +90,8 @@ export class ConsultaForm implements OnInit {
     const payload = {
       pacienteId: Number(this.form.value.pacienteId),
       diaSemana: this.form.value.diaSemana as DiaSemana,
-      horario: this.form.value.horario!
+      horario: this.form.value.horario!,
+      modalidade: this.form.value.modalidade as ModalidadeConsulta
     };
 
     const requisicao = this.consultaId

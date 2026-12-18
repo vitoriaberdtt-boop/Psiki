@@ -30,6 +30,14 @@
         <input id="horario" type="time" formControlName="horario" />
       </div>
 
+      <div class="campo-grupo">
+        <label for="modalidade">Modalidade</label>
+        <select id="modalidade" formControlName="modalidade">
+          <option value="PRESENCIAL">Presencial</option>
+          <option value="ONLINE">Online</option>
+        </select>
+      </div>
+
       <div class="form-acoes-direita">
         <a routerLink="/consultas" class="btn-perigo">Cancelar</a>
         <button type="submit" class="btn-ciano" [disabled]="carregando()">
