@@ -17,6 +17,12 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/cadastro`, dados);
   }
 
+  acordarServidor(): void {
+  this.http.get(`${this.apiUrl}/health`).subscribe({
+    error: () => {}
+  });
+}
+
   login(dados: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`, dados).pipe(
       tap(res => {

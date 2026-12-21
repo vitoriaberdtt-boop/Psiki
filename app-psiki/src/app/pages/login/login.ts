@@ -21,6 +21,10 @@ export class Login {
     senha: ['', [Validators.required]]
   });
 
+  ngOnInit(): void {
+    this.authService.acordarServidor();
+  }
+
   entrar(): void {
     if (this.form.invalid) {
       this.notificacaoService.erro('Preencha e-mail e senha válidos.');
