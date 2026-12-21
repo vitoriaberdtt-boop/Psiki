@@ -1,0 +1,5 @@
+*.spec.ts linguist-vendored
+*.config.ts linguist-vendored
+*.routes.ts linguist-vendored
+src/main.ts linguist-vendored
+src/environments/** linguist-vendored
