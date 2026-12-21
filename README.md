@@ -47,22 +47,43 @@ O Psiki une duas coisas principais da rotina de um psicólogo: a agenda semana d
  
 - Criação de conta com validação de dados e unicidade de e-mail.
 - Exibição do apelido (ou do nome completo) na barra de navegação após o login.
+
+<p align="center">
+  <img src="./docs/telas/tela-cadastro.png" width="400">
+  <img src="./docs/telas/tela-login.png" width="400">
+</p>
  
 **Gestão de pacientes**
  
 - Campo de pesquisa único que busca ao mesmo tempo por nome ou e-mail.
 - Cadastro com serviço (`PARTICULAR` ou `CONVÊNIO`), CPF, telefone, data de nascimento e campo livre para observações clínicas.
 - Painel individual para visualizar, editar e excluir o paciente de forma permanente.
+
+<p align="center">
+  <img src="./docs/telas/tela-buscar-paciente.png" width="400">
+  <img src="./docs/telas/tela-novo-paciente.png" width="400">
+  <img src="./docs/telas/tela-ver-paciente.png" width="400">
+</p>
  
 **Agenda semanal de consultas**
  
 - Grade de visualização em 6 colunas (segunda a sábado), com o nome do paciente, o horário e a modalidade da consulta (`ONLINE` ou `PRESENCIAL`) em ordem.
 - Criação, edição e exclusão de consultas direto pela seleção na grade.
+
+<p align="center">
+  <img src="./docs/telas/tela-buscar-consulta.png" width="400">
+  <img src="./docs/telas/tela-nova-consulta.png" width="400">
+</p>
  
 **Mural de anotações (post-its)**
  
 - Anotações exibidas em cards de post-it, com título, texto e botões diretos de **Editar** e **Excluir**.
 - Filtro instantâneo por título.
+
+<p align="center">
+  <img src="./docs/telas/tela-buscar-anotacao.png" width="400">
+  <img src="./docs/telas/tela-nova-anotacao.png" width="400">
+</p>
  
 **Feedback visual (toasts)**
  
