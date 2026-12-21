@@ -69,7 +69,7 @@ export class PacienteForm implements OnInit {
         this.notificacaoService.sucesso(
           this.pacienteId ? 'Paciente atualizado com sucesso!' : 'Paciente cadastrado com sucesso!'
         );
-        this.router.navigate(['/pacientes', res.id], { replaceUrl: this.pacienteId !== null });
+        this.router.navigate(['/pacientes', res.id], { replaceUrl: true });
       },
       error: (err) => {
         this.carregando.set(false);
