@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
@@ -66,5 +67,13 @@ public class GlobalExceptionHandler {
     body.put("mensagem", "Erro interno inesperado no servidor.");
 
     return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
+  }
+
+  @ExceptionHandler(HttpMessageNotReadableException.class)
+  public ResponseEntity<Map<String, Object>> handleJsonInvalido(HttpMessageNotReadableException ex) {
+    Map<String, Object> body = new LinkedHashMap<>();
+    body.put("mensagem", "Dados inválidos. Verifique os campos enviados");
+
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
   }
 }
