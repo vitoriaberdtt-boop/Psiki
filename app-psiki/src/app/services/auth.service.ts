@@ -3,12 +3,13 @@ import { Service, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { CadastroRequest, LoginRequest, LoginResponse } from '../models/auth.model';
+import { API_URL } from '../config/api';
 
 @Service()
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  private readonly apiUrl = '${API_URL}/auth';
+  private readonly apiUrl = `${API_URL}/auth`;
   private readonly tokenKey = 'psiki_token';
   private readonly usuarioKey = 'psiki_usuario';
 

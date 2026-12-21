@@ -2,11 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { PacienteRequest, PacienteResponse } from '../models/paciente.model';
+import { API_URL } from '../config/api';
 
 @Service()
 export class PacienteService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = '${API_URL}/pacientes';
+  private readonly apiUrl = `${API_URL}/pacientes`;
 
   listar(filtro = ''): Observable<PacienteResponse[]> {
     const params: Record<string, string> = filtro.trim() ? { filtro: filtro.trim() } : {};
