@@ -117,6 +117,7 @@ Na pasta `app-psiki/`, instale as dependências e inicie o servidor de desenvolv
 npm install
 ng serve
 ```
+Obs.: As variáveis de ambiente definidas no docker-compose.yaml servem apenas para facilitar a execução local da aplicação e não correspondem às credenciais do banco hospedado na nuvem (Neon).
 ---
 ## Documentação
 
