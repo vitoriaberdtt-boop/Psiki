@@ -103,7 +103,7 @@ docker compose up -d
 
 ### 2. Back-end (Spring Boot)
 
-Na pasta `api/`, configure as variáveis de ambiente do banco e do JWT no `application.yaml` (ou nas variáveis do sistema) e execute a aplicação:
+Na pasta `api-psiki/`, configure as variáveis de ambiente do banco e do JWT no `application.yaml` (ou nas variáveis do sistema) e execute a aplicação:
 
 ```bash
 ./mvnw spring-boot:run
@@ -111,7 +111,7 @@ Na pasta `api/`, configure as variáveis de ambiente do banco e do JWT no `appli
 
 ### 3. Front-end (Angular)
 
-Na pasta `app/`, instale as dependências e inicie o servidor de desenvolvimento:
+Na pasta `app-psiki/`, instale as dependências e inicie o servidor de desenvolvimento:
 
 ```bash
 npm install
@@ -126,6 +126,13 @@ Ver documentação completa em: [docs](./docs/DOCUMENTACAO.md)
 ## Licença
 
 Este projeto está sob a licença [MIT](./LICENSE)
+
+## Contato
+
+Ficou com dúvidas de como usar/executar, encontrou algum bug ou tem sugestões de melhoria? Pode falar comigo!
+
+- <a href= "https://www.linkedin.com/in/vitoria-berdtt/">LinkedIn</a>
+- <a href="mailto:vitoria.berdtt@gmail.com">Gmail</a>
 
 ---
 
