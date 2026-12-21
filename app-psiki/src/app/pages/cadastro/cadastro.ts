@@ -24,6 +24,10 @@ private fb = inject(FormBuilder);
     senha: ['', [Validators.required, Validators.maxLength(128)]]
   });
 
+  ngOnInit(): void {
+    this.authService.acordarServidor();
+  }
+  
   cadastrar(): void {
     if (this.form.invalid) {
       this.notificacaoService.erro('Preencha todos os campos obrigatórios corretamente.');
